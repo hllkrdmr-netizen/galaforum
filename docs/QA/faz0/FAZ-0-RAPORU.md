@@ -113,6 +113,12 @@ Hesaptaki projeler (depo herkese açık olduğu için ref ve organizasyon kimlik
 | Maçlar / buluşmalar / bildirimler / `moderation_log` | BLOCKED |
 | Test ve gerçek kullanıcı ayrımı | BELİRSİZ |
 
+### 5.1 Ürün sahibi kararı (2026-12-22)
+
+Ürün sahibi kararı: GalaForum hiçbir zaman gerçek bir Supabase projesine bağlanmadı (projede `.env`, `supabase/config.toml` ve bağlı proje kaydı yok; uygulama demo modunda çalışıyor). Bu nedenle canlı veritabanı yoktur ve mevcut gerçek üye, konu, yorum ve rozet sayısı 0 kabul edilir. "<hesap adı>'s Project" (`fbwb…`, ap-southeast-1, INACTIVE) GalaForum'a ait değildir; bu projeye sorgu gönderilmedi. Üye ve rozet geçiş planı (PLAN.md §3) yerel ve test verisi üzerinde doğrulanacaktır. GalaForum Supabase projeleri sonradan açılacaktır: production VDOX Lab Pro organizasyonunda, staging Free organizasyonunda.
+
+Bu karar doğrultusunda yukarıdaki tablodaki gerçek kullanıcı sayıları **0** kabul edilir (canlı veritabanı yok).
+
 ## 6. Migration karşılaştırması
 
 Yerel `supabase/migrations` — **10 dosya** (beklenen 10 ✔):
@@ -128,7 +134,7 @@ Yerel `supabase/migrations` — **10 dosya** (beklenen 10 ✔):
 9. `20260928120000_match_admin.sql`
 10. `20260928130000_post_links.sql`
 
-Uzak taraf: **BLOCKED** (bkz. 4.3). Yerel/uzak karşılaştırması yapılamadı.
+Uzak migration listesi: **UYGULANAMAZ (uzak veritabanı yok)** — bkz. 5.1 ürün sahibi kararı. Yerel/uzak karşılaştırması gerekmez; uzak projeler açıldığında migration'lar bu 10 yerel dosyadan uygulanacaktır.
 
 ## 7. Test sonuçları
 
@@ -196,6 +202,7 @@ Ad filtresi: lion, aslan, logo, splash, gala, kart, onboarding, hosgeldin. Uzant
 6. **V1.2 marka varlıklarının çoğu eksik** (metalik altın aslan, ipek zemin, 9:16 video, yazısız şablon, tasarım referansları). Açılış ekranı şu an fotogerçekçi aslan görseli kullanıyor. Bu görselin kaynağı ve lisansı (SPEC 2.1 fikrî mülkiyet değerlendirmesi) belgelenmeli.
 7. **Kullanılmayan varlıklar:** `lion-hero.png`, `lion-source.svg`, `splash-lion.png` (yaklaşık 0,8 MB). Silinmedi.
 8. Supabase CLI güncel değil (2.119.0 → 3.7.0 mevcut).
+9. Depo herkese açık (PUBLIC). Ürün belgeleri ve veritabanı kurgusu herkes tarafından okunabiliyor. Gizliye çevrilmesi önerilir; karar ürün sahibinde.
 
 ## 10. Kabul kriterleri
 
@@ -203,7 +210,7 @@ Ad filtresi: lion, aslan, logo, splash, gala, kart, onboarding, hosgeldin. Uzant
 
 | Kriter | Sonuç | Kanıt |
 |---|---|---|
-| SPEC.md ve PLAN.md Mac'teki projede, commit'li ve GitHub'a gönderilmiş | PASS (commit/push'tan sonra doğrulanacak; sonuç commit mesajlarında ve terminal özetinde) | Bölüm 3; commit `docs: finalize GalaForum V1.2 product specification and roadmap` |
+| SPEC.md ve PLAN.md Mac'teki projede, commit'li ve GitHub'a gönderilmiş | PASS | `cc5b383` (`docs: finalize GalaForum V1.2 product specification and roadmap`) ve `45610de` (`docs: add phase 0 verification report`) `origin/main`'de; `HEAD` = `origin/main` |
 | Mac'teki `main` ile GitHub'daki `main` aynı | PASS | Bölüm 2: `HEAD` = `origin/main` = `ff9865e`, `0 0`; push'tan sonra yeniden doğrulanır |
 | TypeScript kontrolü hatasız | PASS | Bölüm 7: iki `tsc` çağrısı da çıkış 0 |
 | 83 birim testi hatasız | PASS | Bölüm 7: 83/83 geçti |
@@ -213,12 +220,12 @@ Ad filtresi: lion, aslan, logo, splash, gala, kart, onboarding, hosgeldin. Uzant
 
 | Kriter | Sonuç | Kanıt |
 |---|---|---|
-| Canlı Supabase projesi olup olmadığı yazılı | BLOCKED | Bölüm 4: adında "gala" geçen proje yok; env/link yok; varsayılan adlı INACTIVE bir projenin sahibi doğrulanamadı |
-| Varsa üye, konu, yorum, rozet sayıları yazılı | BLOCKED | Bölüm 5: proje doğrulanmadığı için sorgu çalıştırılmadı |
+| Canlı Supabase projesi olup olmadığı yazılı | PASS | Bölüm 5.1 ürün sahibi kararı: canlı veritabanı yok. Bölüm 4: depoda Supabase bağlantısı yok (`.env`, `supabase/config.toml`, `supabase link` kaydı yok) |
+| Varsa üye, konu, yorum, rozet sayıları yazılı | PASS | Bölüm 5.1: canlı veritabanı olmadığından gerçek üye, konu, yorum ve rozet sayısı 0 |
 
 ## 11. Faz 0 sonucu
 
-**BLOCKED** — F0.2 PASS; F0.3 BLOCKED (GalaForum'a ait Supabase projesi doğrulanamadı).
+**PASS** — F0.2 PASS; F0.3 ürün sahibinin 2026-12-22 tarihli kararı (canlı veritabanı yok, gerçek veri 0) ve depoda Supabase bağlantısı olmadığı tespitiyle PASS.
 
 ## 12. Faz 1'e geçiş için yapılması gerekenler
 
@@ -229,3 +236,6 @@ Ad filtresi: lion, aslan, logo, splash, gala, kart, onboarding, hosgeldin. Uzant
 5. V1.2 marka varlıkları temin edilmeli: metalik altın aslan logosu, vişne çürüğü ipek zemin, yazısız açılış şablonu, metinsiz buton zemini, 9:16 aslan videosu, forum ve taraftar kartı tasarım referansları.
 6. Açılışta kullanılan fotogerçekçi aslan görselinin kaynağı ve lisansı belgelenmeli.
 7. (İsteğe bağlı) Lint yapılandırması ve Supabase CLI güncellemesi.
+8. Supabase staging projesinin Free organizasyonda açılması (Faz 1 içinde, onayla).
+9. Deponun görünürlük kararı.
+10. Faz 1 için ürün sahibi onayı.
